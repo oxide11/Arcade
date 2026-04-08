@@ -1,0 +1,254 @@
+/* Reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  color: #323130;
+  background: #faf9f8;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  margin-bottom: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #201f1e;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #605e5c;
+  margin-left: 34px;
+}
+
+/* Field labels */
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #605e5c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+/* Status section */
+.status-section {
+  margin-bottom: 24px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.status-badge.unclassified {
+  background: #f3f2f1;
+  border-color: #d2d0ce;
+  color: #605e5c;
+}
+
+.status-badge.public {
+  background: #dff6dd;
+  border-color: #6bb700;
+  color: #107c10;
+}
+
+.status-badge.internal {
+  background: #fff4ce;
+  border-color: #ffb900;
+  color: #797673;
+}
+
+.status-badge.confidential {
+  background: #fed9cc;
+  border-color: #d83b01;
+  color: #a4262c;
+}
+
+.status-badge.strictly-confidential {
+  background: #fde7e9;
+  border-color: #a4262c;
+  color: #a4262c;
+  font-weight: 700;
+}
+
+.host-info {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #8a8886;
+}
+
+/* Form section */
+.form-section {
+  margin-bottom: 24px;
+}
+
+select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #323130;
+  background: #fff;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23605e5c' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+select:focus {
+  outline: none;
+  border-color: #0078d4;
+  box-shadow: 0 0 0 1px #0078d4;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background: #0078d4;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: #106ebe;
+}
+
+.primary-btn:active:not(:disabled) {
+  background: #005a9e;
+}
+
+.primary-btn:disabled {
+  background: #c8c6c4;
+  color: #a19f9d;
+  cursor: not-allowed;
+}
+
+/* Warning section (downgrade) */
+.warning-section {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #fff4ce;
+  border: 1px solid #ffb900;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.warning-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.warning-text {
+  font-size: 13px;
+}
+
+.warning-text p {
+  margin-top: 4px;
+  color: #605e5c;
+}
+
+.downgrade-details {
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 11px;
+  word-break: break-all;
+  color: #323130;
+}
+
+/* Info section (fingerprint) */
+.info-section {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #eff6fc;
+  border: 1px solid #0078d4;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.info-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.info-text {
+  font-size: 13px;
+}
+
+.info-text p {
+  margin-top: 4px;
+  color: #605e5c;
+}
+
+/* Error section */
+.error-section {
+  padding: 12px;
+  background: #fde7e9;
+  border: 1px solid #a4262c;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.error-text {
+  font-size: 13px;
+  color: #a4262c;
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.footer-text {
+  font-size: 11px;
+  color: #a19f9d;
+  text-align: center;
+}

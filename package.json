@@ -1,0 +1,28 @@
+{
+  "name": "office-dlp-addin",
+  "version": "1.0.0",
+  "description": "Data Loss Prevention classification add-in for Microsoft Office",
+  "main": "src/taskpane.ts",
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev": "webpack serve --mode development",
+    "lint": "eslint src/**/*.ts",
+    "start": "webpack serve --mode development --open",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@microsoft/office-js": "^1.1.89"
+  },
+  "devDependencies": {
+    "@types/office-js": "^1.0.421",
+    "copy-webpack-plugin": "^12.0.2",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.0",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.4.5",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.0.4"
+  }
+}

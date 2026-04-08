@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DLP Classification</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" fill="#0078d4"/>
+          <path d="M10 15.5l-3.5-3.5 1.41-1.41L10 12.67l5.59-5.59L17 8.5l-7 7z" fill="#fff"/>
+        </svg>
+        <h1>DLP Classification</h1>
+      </div>
+      <p class="subtitle">Document Sensitivity Labeling</p>
+    </header>
+
+    <section class="status-section">
+      <label class="field-label">Current Classification</label>
+      <div id="current-classification" class="status-badge unclassified">
+        Unclassified
+      </div>
+      <div id="host-info" class="host-info"></div>
+    </section>
+
+    <section class="form-section">
+      <label class="field-label" for="classification-select">New Classification</label>
+      <select id="classification-select">
+        <option value="" disabled selected>Select a classification level...</option>
+        <option value="Public">Public</option>
+        <option value="Internal">Internal</option>
+        <option value="Confidential">Confidential</option>
+        <option value="Strictly Confidential">Strictly Confidential</option>
+      </select>
+
+      <button id="apply-btn" class="primary-btn" disabled>
+        Apply Classification
+      </button>
+    </section>
+
+    <section id="downgrade-warning" class="warning-section" hidden>
+      <div class="warning-icon">&#9888;</div>
+      <div class="warning-text">
+        <strong>Downgrade Detected</strong>
+        <p>A downgrade token has been recorded with your identity and timestamp.</p>
+        <div id="downgrade-details" class="downgrade-details"></div>
+      </div>
+    </section>
+
+    <section id="fingerprint-status" class="info-section" hidden>
+      <div class="info-icon">&#128274;</div>
+      <div class="info-text">
+        <strong>Forensic Fingerprint Applied</strong>
+        <p id="fingerprint-details"></p>
+      </div>
+    </section>
+
+    <section id="error-section" class="error-section" hidden>
+      <div class="error-text" id="error-message"></div>
+    </section>
+
+    <footer>
+      <p class="footer-text">DLP Add-in v1.0.0</p>
+    </footer>
+  </div>
+</body>
+</html>
